@@ -1,0 +1,92 @@
+<html>
+
+<head>
+    <title>
+        Clown Clash
+    </title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div class="base">
+        <div class="scoreboard">
+            <img src="assets/Scoreboard.png" />
+            <div class="title" id="title">Clown Clash #2</div>
+
+            <div class="p1Icon" id="p1Character">
+                <img src="assets/charactericons/INo.png" />
+            </div>
+            <div class="p1Name" id="p1Name">NUT | OnlyFax</div>
+            <div class="p1Score" id="p1Score">3</div>
+
+            <div class="p2Icon" id="p2Character">
+                <img src="assets/charactericons/Elphelt.png" />
+            </div>
+            <div class="p2Name" id="p2Name">Bot</div>
+            <div class="p2Score" id="p2Score">2</div>
+        </div>
+    </div>
+    <script>
+        console.log("Origin:", location.origin);
+        const STORAGEKEY = "overlayData";
+        function applyState(s) {
+            if (!s) return;
+
+            const set = (id, val) => {
+                const element = document.getElementById(id);
+                if (element) element.textContent = val ?? "";
+            };
+
+            const setSrc = (id, char) => {
+                const element = document.querySelector(`#${id} img`);
+                if (!element) return;
+
+                element.src = char
+                    ? `assets/charactericons/${char}.png`
+                    : "";
+            };
+
+            set("p1Name", s.p1Name);
+            set("p1Score", s.p1Score);
+            setSrc("p1Character", s.p1Character);
+            set("p2Name", s.p2Name);
+            set("p2Score", s.p2Score);
+            setSrc("p2Character", s.p2Character);
+            set("title", s.title);
+            console.log(localStorage);
+        }
+
+       let ws;
+
+       function connectWS(){
+        ws = new WebSocket("ws://localhost:5500");
+        ws.onmessage = (e) => {
+            try{
+                const message = JSON.parse(e.data);
+                if(message.type === "update"){
+                    applyState(message.payload);
+                }
+            }
+            catch{}
+        }
+        ws.onclose = () => {
+            setTimeout(connectWS, 1000);
+        }
+       }
+
+       connectWS();
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGEKEY && e.newValue) {
+                try {
+                    applyState(JSON.parse(e.newValue));
+                }
+                catch (error) {
+                    console.log(e);
+                }
+            }
+        })
+    </script>
+</body>
+
+</html>

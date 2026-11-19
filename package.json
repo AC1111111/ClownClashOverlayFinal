@@ -1,0 +1,15 @@
+{
+  "name": "clown-clash-overlay",
+  "version": "1.0.0",
+  "description": "Clown Clash Tournament Overlay",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "ws": "^8.23.0"
+  }
+}

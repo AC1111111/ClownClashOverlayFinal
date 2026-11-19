@@ -1,0 +1,74 @@
+@font-face {
+    font-family: ImpactStrive;
+    src: url("assets/ImpactStrive.otf");
+}
+
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  font-family: ImpactStrive;
+  font-weight: 700;
+  
+}
+
+.scoreboard{
+  text-align: center;
+  position: relative;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.p1Icon{
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.p1Name{
+    position: absolute;
+    top: 7px;
+    left: 100px;
+    font-size: 48px;
+}
+
+.p1Score{
+    position: absolute;
+    top: 7px;
+    left: 550px;
+    color: black;
+    font-size: 60px;
+}
+
+.p2Icon{
+    position: absolute;
+    top: 0;
+    right: 5px;
+}
+
+.p2Name{
+    position: absolute;
+    top: 7px;
+    right: 100px;
+    font-size: 48px;
+}
+
+.p2Score{
+    position: absolute;
+    top: 7px;
+    right: 560px;
+    color: black;
+    font-size: 60px;
+}
+
+.title{
+    position: absolute;
+    left: 51%;
+    transform: translateX(-50%);
+    top: 5px;
+    color: white;
+    font-size: xx-large;
+}

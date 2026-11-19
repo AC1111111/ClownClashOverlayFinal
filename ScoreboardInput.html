@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        Control Panel
+    </title>
+</head>
+
+<body>
+    <div>
+        <form id="overlayForm">
+            <label for="p1Name">P1 Name</label><br>
+            <input type="text" id="p1Name" name="p1Name"><br>
+            <label for="p1Score">P1 Score</label><br>
+            <input type="text" id="p1Score" name="p1Score"><br>
+            <label for="p1Character">P1 Character</label><br>
+            <!--<input type="" id="p1Character" name="p1Character"></form><br>-->
+            <select id="p1Character"></select><br>
+            <label for="p2Name">P2 Name</label><br>
+            <input type="text" id="p2Name" name="p2Name"><br>
+            <label for="p2Score">P2 Score</label><br>
+            <input type="text" id="p2Score" name="p2Score"><br>
+            <label for="p2Character">P2 Character</label><br>
+            <!--<input type="" id="p2Character" name="p2Character"></form><br>-->
+            <select id="p2Character"></select><br>
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title"><br>
+            <input type="submit" value="submit">
+            <input type="reset">
+        </form>
+    </div>
+    <script>
+        const ROSTER = {
+            ABA: "ABA",
+            Anji: "Anji",
+            Asuka: "Asuka",
+            Axl: "Axl",
+            Baiken: "Baiken",
+            Bedman: "Bedman",
+            Bridget: "Bridget",
+            Chipp: "Chipp",
+            Dizzy: "Dizzy",
+            Elphelt: "Elphelt",
+            Faust: "Faust",
+            Gio: "Gio",
+            Goldlewis: "Goldlewis",
+            HC: "Happy Chaos",
+            INo: "INo",
+            JackO: "JackO",
+            Johnny: "Johnny",
+            Ky: "Ky",
+            Leo: "Leo",
+            Lucy: "Lucy",
+            May: "May",
+            Millia: "Millia",
+            Nago: "Nago",
+            Potemkin: "Potemkin",
+            Ram: "Ram",
+            RoboKy: "RoboKy",
+            Sin: "Sin",
+            Slayer: "Slayer",
+            Sol: "Sol",
+            Testament: "Testament",
+            Unika: "Unika",
+            Usagi: "Jam",
+            Venom: "Venom",
+            Zato: "Zato"
+        };
+
+        function fillSelect(sel) {
+            sel.innerHTML = '<option value = "">--none--</option>' + Object.entries(ROSTER).map(([val, name]) => `<option value = "${val}">${name}</option>`).join('');
+        }
+
+        fillSelect(document.getElementById('p1Character'))
+        fillSelect(document.getElementById('p2Character'))
+
+        const STORAGEKEY = "overlayData";
+        function collectFormData() {
+            return {
+                p1Name: document.getElementById("p1Name").value,
+                p1Score: document.getElementById("p1Score").value || 0,
+                p1Character: document.getElementById("p1Character").value,
+                p2Name: document.getElementById("p2Name").value,
+                p2Score: document.getElementById("p2Score").value || 0,
+                p2Character: document.getElementById("p2Character").value,
+                title: document.getElementById("title").value
+            };
+        }
+
+        let ws;
+        function connectWS() {
+            ws = new WebSocket("ws://localhost:5500");
+            ws.onopen = () => console.log("WS connected");
+            ws.onclose = () => setTimeout(connectWS, 1000);
+        }
+
+        connectWS();
+
+        function pushToOverlay() {
+            const data = collectFormData();
+            localStorage.setItem(STORAGEKEY, JSON.stringify(data));
+            if (ws && ws.readyState === 1) {
+                ws.send(JSON.stringify({ type: "update", payload: data }))
+            }
+            else {
+                console.warn("WS failed to send data");
+            }
+        }
+
+        document.getElementById("overlayForm").addEventListener("submit", (e) => {
+            e.preventDefault();
+            pushToOverlay();
+        })
+    </script>
+</body>
+
+</html>
